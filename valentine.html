@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        /* Container for the main view */
+        .container {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #d63384;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            padding: 0 20px;
+        }
+
+        /* Button Styling */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .yes-btn {
+            background-color: #ff4757;
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            background-color: #ff6b81;
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+        }
+
+        .no-btn {
+            background-color: white;
+            color: #ff4757;
+            position: relative; /* Needed for movement */
+        }
+
+        /* The Hidden "Thank You" Section */
+        #response-section {
+            height: 100vh;
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #fff0f3;
+            animation: fadeIn 1s ease-in;
+        }
+
+        #response-section h1 {
+            font-size: 3.5rem;
+            color: #ff4757;
+        }
+
+        .heart {
+            font-size: 5rem;
+            animation: beat 1s infinite alternate;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.1); }
+        }
+
+        /* Floating background hearts */
+        .bg-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .bg-heart {
+            position: absolute;
+            bottom: -100px;
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.5);
+            animation: floatUp 15s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-1000px) rotate(360deg); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-hearts" id="bg-hearts"></div>
+
+    <div class="container" id="main-section">
+        <h1>Will you be my valentine again?</h1>
+        <div class="btn-group">
+            <button class="yes-btn" onclick="sayYes()">Yes</button>
+            <button class="no-btn" id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+        </div>
+    </div>
+
+    <div id="response-section">
+        <div class="heart">❤️</div>
+        <h1>Thank you mama</h1>
+    </div>
+
+    <script>
+        /* --- JAVASCRIPT --- */
+        
+        // Function to handle the "Yes" click
+        function sayYes() {
+            const responseSection = document.getElementById('response-section');
+            const mainSection = document.getElementById('main-section');
+            
+            // Reveal the section
+            responseSection.style.display = 'flex';
+            
+            // Smooth scroll to the new section
+            responseSection.scrollIntoView({ behavior: 'smooth' });
+            
+            // Optional: Launch some confetti logic could go here
+        }
+
+        // Function to handle the "No" button movement
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const container = document.querySelector('.container');
+            
+            // Get window dimensions
+            const maxX = window.innerWidth - btn.offsetWidth;
+            const maxY = window.innerHeight - btn.offsetHeight;
+
+            // Generate random positions
+            const randomX = Math.random() * (maxX - 50); // -50 to keep it somewhat centered
+            const randomY = Math.random() * (maxY - 50);
+
+            // Apply new position
+            btn.style.position = 'absolute';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        // Generate background hearts for decoration
+        function createHearts() {
+            const container = document.getElementById('bg-hearts');
+            for(let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('bg-heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 5 + 10 + 's';
+                heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        // Initialize background animation
+        createHearts();
+    </script>
+</body>
+</html>
